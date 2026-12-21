@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta name="description" content="DeployHub — deploy website HTML dan ZIP ke Vercel dengan mudah." />
+  <title>DeployHub — Website Deployment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">D</span><span>DEPLOY<span class="brand-light">HUB</span><small>WEB DEPLOYMENT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="deploy"><span>⌁</span> Deploy website</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Riwayat deploy</button>
+        <button class="nav-link" data-page="account"><span>◎</span> Info akun</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Butuh bantuan?</b><p>Pelajari cara deploy website dengan mudah.</p><a href="#faq" data-goto="faq">Buka panduan ↗</a></div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Sistem siap digunakan <span class="version">v2.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">D</span><b>DEPLOYHUB</b></div><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Deploy website</b></div><div class="top-actions"><span class="live-pill"><i></i> All systems normal</span><div class="avatar">H</div></div></header>
+
+      <section class="page active" id="page-deploy">
+        <div class="hero-heading"><div><div class="eyebrow"><span class="spark">✦</span> SIMPLE WEBSITE DEPLOYMENT</div><h1>Publish your website.<br><span>Make it live.</span></h1><p>Upload project website kamu dan deploy langsung ke Vercel dalam beberapa langkah.</p></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><div class="code-line w70"></div><div class="code-line w48"></div><div class="code-line w85"></div><div class="code-line w58"></div><div class="code-success">✓ &nbsp; Ready to deploy</div></div></div></div>
+        <div class="content-grid">
+          <div class="main-column">
+            <div class="panel source-panel">
+              <div class="panel-heading"><div class="step-icon">01</div><div><h2>Sumber kode</h2><p>Pilih cara menambahkan project website kamu.</p></div><span class="required">REQUIRED</span></div>
+              <div class="segmented" role="tablist"><button class="segment active" data-source="html">&lt;/&gt; Kode HTML</button><button class="segment" data-source="zip">▣ File ZIP</button></div>
+              <div id="html-source" class="source-body"><label for="htmlCode">HTML website</label><textarea id="htmlCode" spellcheck="false" placeholder="<!DOCTYPE html>\n<html lang=\"id\">\n  <head>\n    <title>Website saya</title>\n  </head>\n  <body>\n    <h1>Hello World!</h1>\n  </body>\n</html>"></textarea><div class="field-hint">Tempel kode HTML lengkap. File akan diproses sebagai <code>index.html</code>.</div></div>
+              <div id="zip-source" class="source-body hidden"><label>Upload project ZIP</label><label class="dropzone" for="zipFile"><span class="upload-icon">↑</span><b id="zip-title">Pilih file ZIP website</b><span id="zip-subtitle">Klik untuk memilih atau tarik file ke sini</span><small>ZIP maksimal 4 MB · Sertakan index.html di root project</small><input id="zipFile" type="file" accept=".zip,application/zip" hidden></label><div id="zip-files" class="zip-files hidden"></div></div>
+            </div>
+            <div class="panel name-panel"><div class="panel-heading"><div class="step-icon">02</div><div><h2>Nama website</h2><p>Tentukan alamat website yang akan dipublikasikan.</p></div></div><label for="siteName">Nama project</label><div class="domain-input"><input id="siteName" maxlength="50" placeholder="website-keren" autocomplete="off"><span>.vercel.app</span></div><div class="field-hint">Gunakan huruf kecil, angka, dan tanda hubung. Nama akan disesuaikan otomatis.</div></div>
+            <div class="panel access-panel"><div class="panel-heading"><div class="step-icon">03</div><div><h2>Target deployment</h2><p>Pilih jenis deployment untuk project kamu.</p></div></div><div class="target-options"><label class="target-option selected"><input type="radio" name="target" value="production" checked><span class="target-symbol">◎</span><span><b>Global / Production</b><small>Deploy sebagai versi utama website.</small></span><span class="radio-dot"></span></label><label class="target-option"><input type="radio" name="target" value="preview"><span class="target-symbol">◇</span><span><b>Preview</b><small>Deploy sebagai versi preview project.</small></span><span class="radio-dot"></span></label></div><div class="notice">ⓘ Preview bukan otomatis private/password-protected. Pengaturan proteksi akses mengikuti konfigurasi akun Vercel kamu.</div></div>
+            <div class="panel token-panel"><div class="panel-heading"><div class="step-icon">04</div><div><h2>Koneksi Vercel</h2><p>Masukkan access token untuk mengizinkan proses deployment.</p></div></div><label for="vercelToken">Vercel Access Token</label><div class="token-wrap"><input id="vercelToken" type="password" placeholder="Masukkan Vercel access token" autocomplete="off"><button id="toggleToken" type="button" aria-label="Tampilkan token">Tampilkan</button></div><div class="field-hint">Token hanya digunakan saat request dan tidak disimpan di browser. <a href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Buat token Vercel ↗</a></div></div>
+            <button class="deploy-button" id="deployBtn"><span>↑</span> Deploy sekarang <b>→</b></button>
+            <div class="deploy-message" id="deployMessage" aria-live="polite"></div>
+          </div>
+          <aside class="right-column"><div class="panel summary-panel"><div class="summary-top"><div><span class="mini-label">PROJECT OVERVIEW</span><h3>Deployment</h3></div><span class="summary-icon">↗</span></div><div class="summary-row"><span>Sumber kode</span><b id="summarySource">Kode HTML</b></div><div class="summary-row"><span>Nama project</span><b id="summaryName">Belum diatur</b></div><div class="summary-row"><span>Target</span><b id="summaryTarget">Production</b></div><div class="summary-divider"></div><div class="summary-status"><span class="status-dot"></span><div><b>Siap untuk deploy</b><small>Menunggu konfigurasi project</small></div></div></div><div class="panel quick-panel"><div class="quick-icon">✧</div><h3>Deploy lebih mudah</h3><p>Pastikan file <b>index.html</b> berada di folder utama ZIP agar website dapat ditampilkan dengan benar.</p><a href="#faq" data-goto="faq">Lihat panduan lengkap ↗</a></div><div class="secure-note">⌑ &nbsp; Koneksi API menggunakan HTTPS</div></aside>
+          </div>
+      </section>
+
+      <section class="page" id="page-history"><div class="page-title"><div class="eyebrow">WORKSPACE / ACTIVITY</div><h1>Riwayat <span>deployment.</span></h1><p>Daftar website yang pernah kamu deploy dari perangkat ini.</p></div><div class="panel history-panel"><div class="list-heading"><div><h2>Aktivitas terbaru</h2><p>Riwayat tersimpan secara lokal di browser ini.</p></div><button class="text-button" id="clearHistory">Hapus riwayat</button></div><div id="historyList" class="history-list"></div></div></section>
+
+      <section class="page" id="page-account"><div class="page-title"><div class="eyebrow">WORKSPACE / ACCOUNT</div><h1>Info <span>akun.</span></h1><p>Ringkasan aktivitas deployment dari browser ini.</p></div><div class="stats-grid"><div class="panel stat-card"><span>Total deployment</span><strong id="statTotal">0</strong><small>Semua aktivitas tersimpan</small></div><div class="panel stat-card"><span>Berhasil</span><strong id="statSuccess">0</strong><small>Deployment berhasil</small></div><div class="panel stat-card"><span>Gagal</span><strong id="statFailed">0</strong><small>Deployment gagal</small></div></div><div class="panel account-panel"><div class="panel-heading"><div class="step-icon">◎</div><div><h2>Koneksi akun Vercel</h2><p>Token tidak disimpan. Masukkan kembali saat melakukan deployment.</p></div></div><a class="outline-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">Buka Vercel Dashboard ↗</a></div></section>
+
+      <section class="page" id="page-faq"><div class="page-title"><div class="eyebrow">HELP CENTER</div><h1>Pusat <span>bantuan.</span></h1><p>Jawaban singkat untuk membantu proses deployment kamu.</p></div><div class="panel faq-panel"><details open><summary>Apa itu DeployHub?</summary><p>DeployHub adalah antarmuka untuk mengirim file website HTML atau ZIP ke Vercel menggunakan Vercel API.</p></details><details><summary>Bagaimana cara kerja deployment?</summary><p>Pilih sumber kode, isi nama project, masukkan Vercel Access Token, lalu tekan Deploy sekarang. DeployHub mengirim file project ke Vercel dan menampilkan URL hasil deployment.</p></details><details><summary>Bagaimana cara mendapatkan Vercel token?</summary><p>Buka Vercel Account Settings, masuk ke bagian Tokens, buat token baru, lalu salin dan tempel token tersebut pada kolom koneksi Vercel.</p></details><details><summary>Apakah file ZIP harus memiliki index.html?</summary><p>Ya. Untuk website statis, pastikan file index.html berada di folder utama ZIP. File CSS, JavaScript, gambar, dan aset lainnya harus memakai path yang sesuai.</p></details><details><summary>Apakah mode Preview berarti website privat?</summary><p>Tidak otomatis. Preview menentukan target deployment Vercel. Proteksi akses atau password perlu diatur melalui fitur Deployment Protection pada akun atau project Vercel jika tersedia.</p></details><details><summary>Kenapa deployment gagal?</summary><p>Pastikan token valid, nama project sesuai aturan, ZIP tidak melebihi batas ukuran, file index.html tersedia, dan akun Vercel memiliki izin untuk membuat deployment.</p></details></div></section>
+
+      <footer class="footer"><span>© 2026 DeployHub. Built for creators.</span><span>Powered by <b>Vercel</b></span></footer>
+    </main>
+    <nav class="mobile-nav"><button class="active" data-page="deploy"><span>⌁</span>Deploy</button><button data-page="history"><span>◷</span>Riwayat</button><button data-page="account"><span>◎</span>Info</button></nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "deployhub-vercel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DeployHub static frontend and Vercel serverless API",
+  "engines": { "node": ">=18" }
+}
